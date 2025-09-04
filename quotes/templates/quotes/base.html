@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quotes</title>
+
+  <!-- стили приложения -->
+  <link rel="stylesheet" href="{% static 'quotes/styles.css' %}">
+
+  <!-- CSRF cookie helper для fetch -->
+  <script>
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+  </script>
+</head>
+<body>
+  <div class="container">
+
+    <header style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <div>
+        <a href="{% url 'quotes:index' %}" class="brand" style="font-weight:700; font-size:18px; color:inherit; text-decoration:none;">Quotes</a>
+      </div>
+      <nav>
+        <a href="{% url 'quotes:index' %}">Главная</a>
+        <a href="{% url 'quotes:top' %}">Топ-10</a>
+        <a href="{% url 'quotes:dashboard' %}">Дашборд</a>
+        <a href="{% url 'quotes:add' %}">Добавить</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer style="margin-top:18px; text-align:center; color:var(--muted); font-size:0.9rem;">
+      &copy; {{ now.year }} Quotes — тестовое приложение
+    </footer>
+  </div>
+</body>
+</html>

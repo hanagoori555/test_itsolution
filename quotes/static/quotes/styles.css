@@ -1,0 +1,119 @@
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0ea5a4;
+  --accent-dark: #0b7b79;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --max-width: 900px;
+  --gap: 16px;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #111827;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Навигация */
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+nav a:hover {
+  background: rgba(0,0,0,0.04);
+  color: #111827;
+}
+
+/* Карточка цитаты */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+blockquote {
+  margin: 0 0 12px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(180deg, rgba(14,165,164,0.03), transparent);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+/* meta line */
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+/* like/dislike buttons */
+.controls {
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+button.vote {
+  border: none;
+  background: #f3f4f6;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  font-weight: 600;
+}
+button.vote:active { transform: translateY(1px); }
+button.vote:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* добавляем форму добавления */
+.form-card input, .form-card textarea, .form-card select {
+  width:100%;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid #e6e9ef;
+  margin-bottom:10px;
+}
+
+/* таблица топов/дашборда */
+.table {
+  width:100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  text-align:left;
+  padding:10px 8px;
+  border-bottom:1px solid #f1f1f1;
+}
+.filter-row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+}

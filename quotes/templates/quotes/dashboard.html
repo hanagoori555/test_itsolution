@@ -1,0 +1,58 @@
+{% extends "quotes/base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">Дашборд цитат</h2>
+
+  <form method="get" class="filter-row" style="margin-bottom:12px;">
+    <label>Мин. просмотров:
+      <input type="number" name="min_views" min="0" value="{{ min_views }}">
+    </label>
+    <label>Сортировка:
+      <select name="order">
+        <option value="likes" {% if order == 'likes' %}selected{% endif %}>По лайкам</option>
+        <option value="views" {% if order == 'views' %}selected{% endif %}>По просмотрам</option>
+      </select>
+    </label>
+    <button type="submit" class="vote">Применить</button>
+  </form>
+
+  <table class="table" aria-label="Dashboard quotes">
+    <thead>
+      <tr>
+        <th>Цитата</th>
+        <th>Источник</th>
+        <th>👍</th>
+        <th>👎</th>
+        <th>Просмотры</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for q in page_obj %}
+      <tr>
+        <td>{{ q.text|truncatechars:160 }}</td>
+        <td>{{ q.source }}</td>
+        <td>{{ q.likes }}</td>
+        <td>{{ q.dislikes }}</td>
+        <td>{{ q.views }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Подходящих цитат нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div style="margin-top:10px;">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}&min_views={{ min_views }}&order={{ order }}">◀ prev</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}&min_views={{ min_views }}&order={{ order }}">next ▶</a>
+    {% endif %}
+  </div>
+
+  <div style="margin-top:12px;">
+    <a class="vote" href="{% url 'quotes:index' %}">← Назад</a>
+  </div>
+</div>
+{% endblock %}

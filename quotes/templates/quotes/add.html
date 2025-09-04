@@ -1,0 +1,33 @@
+{% extends "quotes/base.html" %}
+{% block content %}
+<div class="card form-card">
+  <h2 style="margin-top:0;">Добавить цитату</h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      {{ form.text.label_tag }}<br>
+      {{ form.text.errors }}
+      {{ form.text }}
+    </div>
+
+    <div>
+      {{ form.source.label_tag }}<br>
+      {{ form.source.errors }}
+      {{ form.source }}
+    </div>
+
+    <div>
+      {{ form.weight.label_tag }}<br>
+      {{ form.weight.errors }}
+      {{ form.weight }}
+    </div>
+
+    <div style="margin-top:8px; display:flex; gap:8px;">
+      <button class="vote" type="submit">Добавить</button>
+      <a class="vote" href="{% url 'quotes:index' %}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

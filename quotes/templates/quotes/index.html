@@ -1,0 +1,73 @@
+{% extends "quotes/base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">Случайная цитата</h2>
+
+  {% if not quote %}
+    <p>Цитат пока нет. Добавьте первую!</p>
+    <p><a class="vote" href="{% url 'quotes:add' %}">Добавить цитату</a></p>
+  {% else %}
+    <blockquote id="quote-{{ quote.id }}">{{ quote.text|linebreaksbr }}</blockquote>
+
+    <div class="meta">
+      <span><strong>Источник:</strong> {{ quote.source }}</span>
+      &nbsp;•&nbsp;
+      <span>Добавлена: {{ quote.created_at|date:"Y-m-d" }}</span>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div class="meta">Просмотров: <strong id="views">{{ quote.views }}</strong></div>
+
+      <div class="controls" aria-label="vote controls">
+        <button id="like-btn" class="vote" {% if voted %}disabled{% endif %}>
+          👍 <span id="likes">{{ quote.likes }}</span>
+        </button>
+        <button id="dislike-btn" class="vote" {% if voted %}disabled{% endif %}>
+          👎 <span id="dislikes">{{ quote.dislikes }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <form method="get" action="{% url 'quotes:index' %}">
+        <button class="vote" type="submit">Ещё цитата</button>
+      </form>
+      <a class="vote" href="{% url 'quotes:top' %}">Посмотреть топ</a>
+    </div>
+
+    <script>
+      (function(){
+        const likeBtn = document.getElementById('like-btn');
+        const dislikeBtn = document.getElementById('dislike-btn');
+
+        function handleVote(action) {
+          fetch("{% url 'quotes:vote' quote.id %}", {
+            method: "POST",
+            headers: {
+              'X-CSRFToken': csrftoken,
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams({'action': action})
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.status === 'ok') {
+              document.getElementById('likes').textContent = data.likes;
+              document.getElementById('dislikes').textContent = data.dislikes;
+              likeBtn.disabled = true;
+              dislikeBtn.disabled = true;
+            } else if (data.status === 'already_voted') {
+              likeBtn.disabled = true;
+              dislikeBtn.disabled = true;
+            }
+          })
+          .catch(err => console.error('vote error', err));
+        }
+
+        likeBtn?.addEventListener('click', () => handleVote('like'));
+        dislikeBtn?.addEventListener('click', () => handleVote('dislike'));
+      })();
+    </script>
+  {% endif %}
+</div>
+{% endblock %}
